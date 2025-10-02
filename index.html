@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin Miwawa - Expanded</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #10B981; /* Green-500 */
+            --primary-color-hover: #059669; /* Green-600 */
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .sidebar-item:hover, .sidebar-item.active {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateX(4px);
+            transition: all 0.2s ease-in-out;
+        }
+        .sidebar-item:hover svg, .sidebar-item.active svg {
+            color: white;
+        }
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            transition: background-color 0.3s;
+        }
+        .btn-primary:hover {
+            background-color: var(--primary-color-hover);
+        }
+        .dark .dark\:bg-gray-800 { background-color: #1F2937; }
+        .dark .dark\:bg-gray-900 { background-color: #111827; }
+        .dark .dark\:text-gray-200 { color: #E5E7EB; }
+        .dark .dark\:text-gray-400 { color: #9CA3AF; }
+        .dark .dark\:border-gray-700 { border-color: #374151; }
+        .dark .dark\:hover\:bg-gray-700:hover { background-color: #374151; }
+        .dark .dark\:hover\:text-white:hover { color: #FFF; }
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        /* Spinner */
+        .loader {
+            border: 4px solid #f3f3f3; /* Light grey */
+            border-top: 4px solid var(--primary-color); /* Green */
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .pagination-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-200">
+    <div id="app-container" class="flex h-screen overflow-hidden">
+        <aside id="sidebar" class="w-64 bg-white dark:bg-gray-800 shadow-md flex-shrink-0 transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out z-30 fixed md:relative h-full">
+            <div class="p-4 flex items-center justify-center border-b dark:border-gray-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-green-500" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM4.332 8.027a6.012 6.012 0 011.536-1.855A6.012 6.012 0 0110 4c1.536 0 2.94.576 4.132 1.536.984.815 1.7 1.977 1.948 3.235-.01.011-.02.022-.031.033a.5.5 0 01-.707-.707l.001-.001a4.979 4.979 0 00-1.603-2.618A5.012 5.012 0 0010 5a5.012 5.012 0 00-3.536 1.464 4.98 4.98 0 00-1.603 2.618l.001.001a.5.5 0 01-.707.707c-.01-.01-.02-.022-.03-.033.248-1.258.964-2.42 1.948-3.235zM10 14a4 4 0 100-8 4 4 0 000 8zm0-1a3 3 0 110-6 3 3 0 010 6z" clip-rule="evenodd" />
+                </svg>
+                <h1 class="text-2xl font-bold ml-2 text-green-500">Miwawa</h1>
+            </div>
+            <nav class="flex-grow p-4 space-y-2 overflow-y-auto no-scrollbar h-[calc(100%-65px)]">
+                <a href="#" class="sidebar-item flex items-center p-2 rounded-lg text-gray-700 dark:text-gray-300" data-page="dashboard">
+                    <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="sidebar-item flex items-center p-2 rounded-lg" data-page="total-art">
+                     <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                    <span>Total Art</span>
+                </a>
+                <div>
+                    <button id="active-dropdown-toggle" class="sidebar-item w-full flex items-center justify-between p-2 rounded-lg">
+                        <span class="flex items-center">
+                            <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.653-.124-1.282-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.653.124-1.282.356-1.857m0 0a3.004 3.004 0 01-2.732 2.732M11 11V9a2 2 0 00-2-2H4a2 2 0 00-2 2v2m5 0v2a2 2 0 002 2h2a2 2 0 002-2v-2m-4 0h4m-7 11h10"></path></svg>
+                            <span>Active</span>
+                        </span>
+                        <svg id="active-arrow" class="w-5 h-5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="active-dropdown" class="hidden mt-1 pl-6 space-y-1">
+                        <a href="#" class="sidebar-item block p-2 rounded-lg text-sm" data-page="creators">Creators</a>
+                        <a href="#" class="sidebar-item block p-2 rounded-lg text-sm" data-page="users">Users</a>
+                    </div>
+                </div>
+                <a href="#" class="sidebar-item flex items-center p-2 rounded-lg" data-page="statistic">
+                    <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path></svg>
+                    <span>Statistic</span>
+                </a>
+                <a href="#" class="sidebar-item flex items-center p-2 rounded-lg" data-page="kalender">
+                    <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    <span>Kalender</span>
+                </a>
+                <a href="#" class="sidebar-item flex items-center p-2 rounded-lg" data-page="pesan">
+                    <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                    <span>Pesan</span>
+                </a>
+                <a href="#" class="sidebar-item flex items-center p-2 rounded-lg" data-page="history">
+                    <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <span>History</span>
+                </a>
+                <a href="#" class="sidebar-item flex items-center p-2 rounded-lg" data-page="support">
+                   <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <span>Support</span>
+                </a>
+                <a href="#" class="sidebar-item flex items-center p-2 rounded-lg" data-page="setting">
+                    <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    <span>Setting</span>
+                </a>
+                 <a href="#" class="sidebar-item flex items-center p-2 rounded-lg" data-page="profile">
+                    <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                    <span>Profile</span>
+                </a>
+            </nav>
+        </aside>
+
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <header class="bg-white dark:bg-gray-800 shadow-md p-4 flex items-center justify-between z-20">
+                <button id="sidebar-toggle" class="md:hidden p-2 rounded-md text-gray-500 hover:text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+                
+                <div class="relative hidden sm:block flex-1 max-w-xs ml-4">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </span>
+                    <input type="text" placeholder="Search..." class="w-full pl-10 pr-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-green-500">
+                </div>
+
+                <div class="flex items-center space-x-4 ml-auto">
+                    <button id="theme-toggle" class="p-2 rounded-full text-gray-500 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700">
+                        <svg id="theme-icon-light" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+
+                    </button>
+
+                    <div class="relative">
+                        <button id="notification-toggle" class="p-2 rounded-full text-gray-500 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700">
+                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+                            <span class="absolute top-0 right-0 h-2 w-2 bg-red-500 rounded-full"></span>
+                        </button>
+                        <div id="notification-dropdown" class="hidden absolute right-0 mt-2 w-80 bg-white dark:bg-gray-800 rounded-lg shadow-xl overflow-hidden z-20">
+                            <div class="p-4 font-bold border-b dark:border-gray-700">Notifications</div>
+                            <div class="divide-y dark:divide-gray-700">
+                                <a href="#" class="flex items-start px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-700">
+                                    <p class="text-sm">New user registered: John Doe.</p>
+                                </a>
+                                <a href="#" class="flex items-start px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-700">
+                                    <p class="text-sm">Server #1 is running low on disk space.</p>
+                                </a>
+                                 <a href="#" class="block text-center py-2 text-sm font-medium text-green-500 hover:underline">View all</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative">
+                        <button id="profile-toggle" class="flex items-center space-x-2">
+                           <img src="https://placehold.co/40x40/10B981/FFFFFF?text=A" alt="Admin Avatar" class="w-10 h-10 rounded-full">
+                           <span class="hidden lg:inline font-medium">Revand A.H</span>
+                        </button>
+                        <div id="profile-dropdown" class="hidden absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-xl py-1 z-20">
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700" data-page="profile">My Profile</a>
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700" data-page="setting">Setting</a>
+                            <div class="border-t border-gray-100 dark:border-gray-700 my-1"></div>
+                            <a href="#" id="logout-btn" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700">Log out</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main id="main-content" class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100 dark:bg-gray-900 p-6">
+                
+                <div id="page-dashboard" class="page">
+                    <div class="bg-gradient-to-r from-green-500 to-emerald-500 rounded-lg p-6 mb-6 text-white shadow-lg">
+                        <h1 class="text-2xl font-bold">Hai Revand, semangat ya dalam mengerjakan tugas!</h1>
+                        <p class="mt-1 text-green-100">Berikut ringkasan performa platform Miwawa hari ini.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Total Users</p>
+                                <p class="text-3xl font-bold">12,500</p>
+                            </div>
+                            <div class="bg-green-100 dark:bg-green-900 p-3 rounded-full">
+                                <svg class="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.653-.124-1.282-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.653.124-1.282.356-1.857m0 0a3.004 3.004 0 01-2.732 2.732M11 11V9a2 2 0 00-2-2H4a2 2 0 00-2 2v2m5 0v2a2 2 0 002 2h2a2 2 0 002-2v-2m-4 0h4m-7 11h10"></path></svg>
+                            </div>
+                        </div>
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Total Creators</p>
+                                <p class="text-3xl font-bold">350</p>
+                            </div>
+                             <div class="bg-blue-100 dark:bg-blue-900 p-3 rounded-full">
+                                <svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                            </div>
+                        </div>
+                         <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Total Arts</p>
+                                <p class="text-3xl font-bold">2,100</p>
+                            </div>
+                            <div class="bg-yellow-100 dark:bg-yellow-900 p-3 rounded-full">
+                                <svg class="w-6 h-6 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path></svg>
+                            </div>
+                        </div>
+                         <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Profit (Monthly)</p>
+                                <p class="text-3xl font-bold">$54,200</p>
+                            </div>
+                           <div class="bg-red-100 dark:bg-red-900 p-3 rounded-full">
+                                <svg class="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v.01"></path></svg>
+                           </div>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:col-span-2 bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md flex flex-col">
+                     <h2 class="text-lg font-semibold mb-4">Revenue Over Time</h2>
+                     <div class="relative h-80 w-full"> <canvas id="revenueChart"></canvas>
+                     </div>
+
+                        </div>
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md flex flex-col">
+    <h2 class="text-lg font-semibold mb-4">User Demographics</h2>
+    <div class="relative h-80 w-full">
+        <canvas id="demographicsChart"></canvas>
+    </div>
+</div>
+
+                </div>
+
+                <div id="page-total-art" class="page hidden">
+                    <div class="flex flex-col sm:flex-row justify-between items-center mb-6 gap-4">
+                        <h1 class="text-2xl font-bold">Total Art</h1>
+                         <div class="flex items-center gap-4 w-full sm:w-auto">
+                            <input type="text" id="art-search-input" placeholder="Search by title..." class="w-full sm:w-auto pl-4 pr-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-green-500">
+                             <select id="art-type-filter" class="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white">
+                                <option value="">All Types</option>
+                                <option>Manhwa</option>
+                                <option>Manga</option>
+                                <option>Manhua</option>
+                                <option>Webtoon</option>
+                            </select>
+                            <button id="add-art-btn" class="btn-primary font-bold py-2 px-4 rounded-lg flex items-center flex-shrink-0">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                                Add Art
+                            </button>
+                        </div>
+                    </div>
+                     <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+                                <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+                                    <tr>
+                                        <th scope="col" class="px-6 py-3">Judul</th>
+                                        <th scope="col" class="px-6 py-3">Creator</th>
+                                        <th scope="col" class="px-6 py-3">Genre</th>
+                                        <th scope="col" class="px-6 py-3">Jenis</th>
+                                        <th scope="col" class="px-6 py-3">Episode</th>
+                                        <th scope="col" class="px-6 py-3">Status</th>
+                                        <th scope="col" class="px-6 py-3 text-center">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="total-art-table-body">
+                                    </tbody>
+                            </table>
+                        </div>
+                        <div class="flex justify-between items-center mt-4">
+                             <span id="page-info" class="text-sm text-gray-700 dark:text-gray-400"></span>
+                            <div id="pagination-controls" class="flex gap-2">
+                                </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="page-creators" class="page hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <h1 class="text-2xl font-bold">Creators</h1>
+                        <button id="add-creator-btn" class="btn-primary font-bold py-2 px-4 rounded-lg flex items-center">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                            Tambah Creator
+                        </button>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                        <div class="flex flex-col sm:flex-row justify-between items-center mb-4 gap-4">
+                            <div class="flex gap-4">
+                                <select class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white">
+                                    <option selected>Filter by Rating</option>
+                                    <option value="5">5 Stars</option>
+                                    <option value="4">4 Stars & up</option>
+                                </select>
+                                <select class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white">
+                                    <option selected>Filter by Profit</option>
+                                    <option value="high">Highest</option>
+                                    <option value="low">Lowest</option>
+                                </select>
+                            </div>
+                        </div>
+                         <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+                                <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+                                    <tr>
+                                        <th scope="col" class="px-6 py-3">Creator</th>
+                                        <th scope="col" class="px-6 py-3">Rating</th>
+                                        <th scope="col" class="px-6 py-3">Profit</th>
+                                        <th scope="col" class="px-6 py-3">Art Count</th>
+                                        <th scope="col" class="px-6 py-3">Status</th>
+                                        <th scope="col" class="px-6 py-3 text-center">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="creators-table-body">
+                                    </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="page-users" class="page hidden">
+                    <h1 class="text-2xl font-bold mb-6">Users</h1>
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+                                <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+                                    <tr>
+                                        <th scope="col" class="px-6 py-3">Username</th>
+                                        <th scope="col" class="px-6 py-3">Email</th>
+                                        <th scope="col" class="px-6 py-3">Subscription</th>
+                                        <th scope="col" class="px-6 py-3">Joined Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="users-table-body">
+                                   </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="page-statistic" class="page hidden">
+                    <h1 class="text-2xl font-bold mb-6">Statistic</h1>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                            <h2 class="text-lg font-semibold mb-4">Play Store Performance</h2>
+                            <canvas id="playStoreChart"></canvas>
+                        </div>
+                         <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                            <h2 class="text-lg font-semibold mb-4">App Store Performance</h2>
+                            <canvas id="appStoreChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="page-kalender" class="page hidden">
+                    <h1 class="text-2xl font-bold mb-6">Kalender Publikasi</h1>
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                       <div class="grid grid-cols-7 gap-2 text-center font-bold">
+                           <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+                       </div>
+                       <div class="grid grid-cols-7 gap-2 mt-2">
+                           <div class="h-24 border rounded dark:border-gray-700 p-2 text-gray-400">29</div>
+                           <div class="h-24 border rounded dark:border-gray-700 p-2 text-gray-400">30</div>
+                           <div class="h-24 border rounded dark:border-gray-700 p-2">1</div>
+                           <div class="h-24 border rounded dark:border-gray-700 p-2 bg-green-100 dark:bg-green-900">
+                               2 <span class="block text-xs text-green-700 dark:text-green-300 mt-1">Solo Leveling #201</span>
+                           </div>
+                           <div class="h-24 border rounded dark:border-gray-700 p-2">3</div>
+                           <div class="h-24 border rounded dark:border-gray-700 p-2">4</div>
+                           <div class="h-24 border rounded dark:border-gray-700 p-2">5</div>
+                           </div>
+                    </div>
+                </div>
+
+                <div id="page-pesan" class="page hidden">
+                    <h1 class="text-2xl font-bold mb-6">Pesan dari Sosial Media</h1>
+                    <div id="pesan-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md flex flex-col justify-between">
+                            <div>
+                                <p class="font-bold text-gray-800 dark:text-gray-200">User_Fan123 (Twitter)</p>
+                                <p class="text-sm text-gray-600 dark:text-gray-400 mt-2">"Kapan chapter selanjutnya rilis? Tidak sabar!"</p>
+                            </div>
+                            <button class="generate-reply-btn btn-primary mt-4 py-1.5 px-3 rounded-md text-sm self-start">✨ Generate Reply</button>
+                        </div>
+                         <div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md flex flex-col justify-between">
+                            <div>
+                                <p class="font-bold text-gray-800 dark:text-gray-200">CreativeReader (Instagram)</p>
+                                <p class="text-sm text-gray-600 dark:text-gray-400 mt-2">"I have an idea for a new series, is there a way to submit a proposal to one of your creators?"</p>
+                            </div>
+                            <button class="generate-reply-btn btn-primary mt-4 py-1.5 px-3 rounded-md text-sm self-start">✨ Generate Reply</button>
+                        </div>
+                        <div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md flex flex-col justify-between">
+                            <div>
+                                <p class="font-bold text-gray-800 dark:text-gray-200">BugHunter_01 (Email)</p>
+                                <p class="text-sm text-gray-600 dark:text-gray-400 mt-2">"The latest update on Android seems to have a bug, the library page isn't loading for me."</p>
+                            </div>
+                            <button class="generate-reply-btn btn-primary mt-4 py-1.5 px-3 rounded-md text-sm self-start">✨ Generate Reply</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="page-history" class="page hidden">
+                    <h1 class="text-2xl font-bold mb-6">History Login</h1>
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                         <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+                                <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+                                    <tr>
+                                        <th scope="col" class="px-6 py-3">Tanggal</th>
+                                        <th scope="col" class="px-6 py-3">Browser</th>
+                                        <th scope="col" class="px-6 py-3">Alamat IP</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
+                                        <td class="px-6 py-4">2023-10-27 10:30 AM</td>
+                                        <td class="px-6 py-4">Chrome on Windows</td>
+                                        <td class="px-6 py-4">192.168.1.1</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="page-support" class="page hidden">
+                    <h1 class="text-2xl font-bold mb-6">Support</h1>
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                        <h2 class="text-xl font-semibold mb-4">Contact Support</h2>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6">If you need help or have any questions, feel free to reach out to our support team.</p>
+                        <form>
+                            <div class="mb-4">
+                                <label for="support-subject" class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">Subject</label>
+                                <input type="text" id="support-subject" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 dark:bg-gray-700 dark:border-gray-600" placeholder="e.g., Issue with billing">
+                            </div>
+                            <div class="mb-6">
+                                <label for="support-message" class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">Message</label>
+                                <textarea id="support-message" rows="6" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 dark:bg-gray-700 dark:border-gray-600" placeholder="Describe your issue in detail..."></textarea>
+                            </div>
+                            <button type="submit" class="w-full sm:w-auto btn-primary font-bold py-2 px-6 rounded-lg">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div id="page-setting" class="page hidden">
+                    <h1 class="text-2xl font-bold mb-6">Settings</h1>
+                    <div class="space-y-8">
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                            <h2 class="text-xl font-semibold border-b dark:border-gray-700 pb-4 mb-4">Edit Profile</h2>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="setting-fullname" class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">Full Name</label>
+                                    <input type="text" id="setting-fullname" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 dark:bg-gray-700 dark:border-gray-600" value="Revand A.H">
+                                </div>
+                                <div>
+                                    <label for="setting-email" class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">Email Address</label>
+                                    <input type="email" id="setting-email" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 dark:bg-gray-700 dark:border-gray-600" value="revand.ah@miwawa.com">
+                                </div>
+                            </div>
+                             <div class="mt-6">
+                                <label for="setting-bio" class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">Bio</label>
+                                <textarea id="setting-bio" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 dark:bg-gray-700 dark:border-gray-600">Miwawa platform administrator. Passionate about bringing creative stories to the world.</textarea>
+                            </div>
+                            <div class="mt-6 flex justify-end">
+                                <button class="btn-primary font-bold py-2 px-6 rounded-lg">Save Changes</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                            <h2 class="text-xl font-semibold border-b dark:border-gray-700 pb-4 mb-4">Ubah Password</h2>
+                             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <div>
+                                    <label for="current-password" class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">Current Password</label>
+                                    <input type="password" id="current-password" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 dark:bg-gray-700 dark:border-gray-600">
+                                </div>
+                                <div>
+                                    <label for="new-password" class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">New Password</label>
+                                    <input type="password" id="new-password" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 dark:bg-gray-700 dark:border-gray-600">
+                                </div>
+                                <div>
+                                    <label for="confirm-password" class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">Confirm New Password</label>
+                                    <input type="password" id="confirm-password" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 dark:bg-gray-700 dark:border-gray-600">
+                                </div>
+                            </div>
+                            <div class="mt-6 flex justify-end">
+                                <button class="btn-primary font-bold py-2 px-6 rounded-lg">Change Password</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="page-profile" class="page hidden">
+                     <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden">
+                        <div class="h-32 bg-gradient-to-r from-green-400 to-emerald-500"></div>
+                        <div class="p-6">
+                            <div class="flex items-end -mt-20">
+                               <img src="https://placehold.co/128x128/10B981/FFFFFF?text=A" alt="Admin Avatar" class="w-32 h-32 rounded-full border-4 border-white dark:border-gray-800">
+                               <div class="ml-4">
+                                   <h1 class="text-2xl font-bold">Revand A.H</h1>
+                                   <p class="text-sm text-gray-500 dark:text-gray-400">Administrator</p>
+                               </div>
+                            </div>
+                            <div class="mt-8 border-t dark:border-gray-700 pt-6">
+                                <h2 class="text-xl font-semibold mb-4">About Me</h2>
+                                <p class="text-gray-600 dark:text-gray-400">Miwawa platform administrator. Passionate about bringing creative stories to the world.</p>
+                                
+                                <h2 class="text-xl font-semibold mt-8 mb-4">Details</h2>
+                                <ul class="space-y-2 text-gray-600 dark:text-gray-400">
+                                    <li class="flex items-center">
+                                        <svg class="w-5 h-5 mr-2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                        <span>revand.ah@miwawa.com</span>
+                                    </li>
+                                     <li class="flex items-center">
+                                        <svg class="w-5 h-5 mr-2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                        <span>Indonesia</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+    
+    <div id="login-screen" class="fixed inset-0 bg-gray-100 dark:bg-gray-900 flex items-center justify-center z-50">
+        <div class="w-full max-w-sm p-8 bg-white dark:bg-gray-800 rounded-lg shadow-xl">
+            <div class="flex items-center justify-center mb-6">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-green-500" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM4.332 8.027a6.012 6.012 0 011.536-1.855A6.012 6.012 0 0110 4c1.536 0 2.94.576 4.132 1.536.984.815 1.7 1.977 1.948 3.235-.01.011-.02.022-.031.033a.5.5 0 01-.707-.707l.001-.001a4.979 4.979 0 00-1.603-2.618A5.012 5.012 0 0010 5a5.012 5.012 0 00-3.536 1.464 4.98 4.98 0 00-1.603 2.618l.001.001a.5.5 0 01-.707.707c-.01-.01-.02-.022-.03-.033.248-1.258.964-2.42 1.948-3.235zM10 14a4 4 0 100-8 4 4 0 000 8zm0-1a3 3 0 110-6 3 3 0 010 6z" clip-rule="evenodd" />
+                </svg>
+                <h1 class="text-3xl font-bold ml-2 text-green-500">Miwawa</h1>
+            </div>
+            <h2 class="text-xl font-semibold text-center text-gray-800 dark:text-gray-200 mb-6">Admin Login</h2>
+            <form>
+                <div class="mb-4">
+                    <label for="username" class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">Username</label>
+                    <input type="text" id="username" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 dark:bg-gray-700 dark:border-gray-600" value="admin">
+                </div>
+                <div class="mb-6">
+                    <label for="password" class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">Password</label>
+                    <input type="password" id="password" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 dark:bg-gray-700 dark:border-gray-600" value="password">
+                </div>
+                <button type="button" id="login-btn" class="w-full btn-primary font-bold py-2 px-4 rounded-lg">
+                    Log In
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <div id="gemini-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl w-full max-w-md">
+            <div class="p-4 border-b dark:border-gray-700 flex justify-between items-center">
+                <h3 class="text-lg font-semibold">✨ Generated Reply</h3>
+                <button data-close-modal class="text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200">&times;</button>
+            </div>
+            <div class="p-6 min-h-[150px] flex items-center justify-center">
+                <div id="modal-loader" class="loader hidden"></div>
+                <p id="modal-reply-text" class="text-gray-700 dark:text-gray-300"></p>
+            </div>
+            <div class="p-4 border-t dark:border-gray-700 flex justify-end gap-3">
+                 <button id="copy-reply-btn" class="bg-gray-200 dark:bg-gray-600 text-gray-800 dark:text-gray-200 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-300 dark:hover:bg-gray-500">Copy</button>
+                 <button data-close-modal class="btn-primary px-4 py-2 rounded-lg text-sm font-medium">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="art-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl w-full max-w-lg">
+            <form id="art-form">
+                <div class="p-4 border-b dark:border-gray-700 flex justify-between items-center">
+                    <h3 id="art-modal-title" class="text-lg font-semibold">Add Art</h3>
+                    <button type="button" data-close-modal class="text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200">&times;</button>
+                </div>
+                <div class="p-6 space-y-4">
+                    <input type="hidden" id="art-id">
+                    <div>
+                        <label for="art-judul" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Judul</label>
+                        <input type="text" id="art-judul" required class="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 dark:bg-gray-700 dark:border-gray-600">
+                    </div>
+                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="art-genre" class="block text-sm font-medium">Genre</label>
+                            <input type="text" id="art-genre" required class="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 dark:bg-gray-700 dark:border-gray-600">
+                        </div>
+                        <div>
+                            <label for="art-creator" class="block text-sm font-medium">Creator</label>
+                            <input type="text" id="art-creator" required class="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 dark:bg-gray-700 dark:border-gray-600">
+                        </div>
+                    </div>
+                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="art-jenis" class="block text-sm font-medium">Jenis</label>
+                            <select id="art-jenis" required class="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 dark:bg-gray-700 dark:border-gray-600">
+                                <option>Manhwa</option>
+                                <option>Manga</option>
+                                <option>Manhua</option>
+                                <option>Webtoon</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="art-episode" class="block text-sm font-medium">Episode</label>
+                            <input type="number" id="art-episode" required class="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 dark:bg-gray-700 dark:border-gray-600">
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4 border-t dark:border-gray-700 flex justify-end gap-3">
+                     <button type="button" data-close-modal class="bg-gray-200 dark:bg-gray-600 text-gray-800 dark:text-gray-200 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-300 dark:hover:bg-gray-500">Cancel</button>
+                     <button type="submit" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div id="creator-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl w-full max-w-md">
+            <form id="creator-form">
+                <div class="p-4 border-b dark:border-gray-700 flex justify-between items-center">
+                    <h3 id="creator-modal-title" class="text-lg font-semibold">Add Creator</h3>
+                    <button type="button" data-close-modal class="text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200">&times;</button>
+                </div>
+                <div class="p-6 space-y-4">
+                    <input type="hidden" id="creator-id">
+                    <div>
+                        <label for="creator-name" class="block text-sm font-medium">Name</label>
+                        <input type="text" id="creator-name" required class="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 dark:bg-gray-700 dark:border-gray-600">
+                    </div>
+                    <div>
+                        <label for="creator-rating" class="block text-sm font-medium">Rating</label>
+                        <input type="text" id="creator-rating" required class="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 dark:bg-gray-700 dark:border-gray-600" placeholder="e.g., 4.9">
+                    </div>
+                     <div>
+                        <label for="creator-profit" class="block text-sm font-medium">Profit</label>
+                        <input type="text" id="creator-profit" required class="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 dark:bg-gray-700 dark:border-gray-600" placeholder="e.g., $150,000">
+                    </div>
+                </div>
+                <div class="p-4 border-t dark:border-gray-700 flex justify-end gap-3">
+                     <button type="button" data-close-modal class="bg-gray-200 dark:bg-gray-600 text-gray-800 dark:text-gray-200 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-300 dark:hover:bg-gray-500">Cancel</button>
+                     <button type="submit" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div id="delete-confirm-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl w-full max-w-sm">
+            <div class="p-6 text-center">
+                 <svg class="w-16 h-16 mx-auto text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                <h3 class="mt-4 text-xl font-semibold">Are you sure?</h3>
+                <p class="text-gray-500 dark:text-gray-400 mt-2">Do you really want to delete this item? This process cannot be undone.</p>
+            </div>
+            <div class="p-4 bg-gray-50 dark:bg-gray-700 flex justify-center gap-4 rounded-b-lg">
+                <button id="cancel-delete-btn" class="bg-gray-200 dark:bg-gray-600 text-gray-800 dark:text-gray-200 px-6 py-2 rounded-lg text-sm font-medium hover:bg-gray-300 dark:hover:bg-gray-500">Cancel</button>
+                <button id="confirm-delete-btn" class="bg-red-600 text-white px-6 py-2 rounded-lg text-sm font-medium hover:bg-red-700">Delete</button>
+            </div>
+        </div>
+    </div>
+
+
+<script>
+    
+document.addEventListener('DOMContentLoaded', function () {
+    // --- ELEMENT SELECTORS ---
+    const sidebar = document.getElementById('sidebar');
+    const sidebarToggle = document.getElementById('sidebar-toggle');
+    const mainContent = document.getElementById('main-content');
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIconLight = document.getElementById('theme-icon-light');
+    const themeIconDark = document.getElementById('theme-icon-dark');
+    const notificationToggle = document.getElementById('notification-toggle');
+    const notificationDropdown = document.getElementById('notification-dropdown');
+    const profileToggle = document.getElementById('profile-toggle');
+    const profileDropdown = document.getElementById('profile-dropdown');
+    const activeDropdownToggle = document.getElementById('active-dropdown-toggle');
+    const activeDropdown = document.getElementById('active-dropdown');
+    const activeArrow = document.getElementById('active-arrow');
+    const loginScreen = document.getElementById('login-screen');
+    const appContainer = document.getElementById('app-container');
+    const loginBtn = document.getElementById('login-btn');
+    const logoutBtn = document.getElementById('logout-btn');
+    
+    // Gemini Modal Elements
+    const geminiModal = document.getElementById('gemini-modal');
+    const copyReplyBtn = document.getElementById('copy-reply-btn');
+    const modalLoader = document.getElementById('modal-loader');
+    const modalReplyText = document.getElementById('modal-reply-text');
+    const pesanList = document.getElementById('pesan-list');
+    
+    // CRUD Modals
+    const artModal = document.getElementById('art-modal');
+    const creatorModal = document.getElementById('creator-modal');
+    const deleteConfirmModal = document.getElementById('delete-confirm-modal');
+    const artForm = document.getElementById('art-form');
+    const creatorForm = document.getElementById('creator-form');
+    let elementToDelete = null;
+
+    // --- MOCK DATA ---
+    const allArtData = [
+        { id: 1, judul: 'Solo Leveling', creator: 'Chugong', genre: 'Action, Fantasy', jenis: 'Manhwa', episode: 200, status: 'Published' },
+        { id: 2, judul: 'Attack on Titan', creator: 'Hajime Isayama', genre: 'Action, Dark Fantasy', jenis: 'Manga', episode: 139, status: 'Published' },
+        { id: 3, judul: 'Tower of God', creator: 'SIU', genre: 'Adventure, Fantasy', jenis: 'Webtoon', episode: 550, status: 'Published' },
+        { id: 4, judul: 'One Piece', creator: 'Eiichiro Oda', genre: 'Adventure, Fantasy', jenis: 'Manga', episode: 1060, status: 'Published' },
+        { id: 5, judul: 'The Beginning After The End', creator: 'TurtleMe', genre: 'Isekai, Action', jenis: 'Manhwa', episode: 175, status: 'Published' },
+        { id: 6, judul: 'Jujutsu Kaisen', creator: 'Gege Akutami', genre: 'Supernatural, Action', jenis: 'Manga', episode: 220, status: 'Published' },
+        { id: 7, judul: 'My Hero Academia', creator: 'Kohei Horikoshi', genre: 'Superhero, Action', jenis: 'Manga', episode: 390, status: 'Published' },
+        { id: 8, judul: 'Eleceed', creator: 'Son Jae-ho', genre: 'Action, Comedy', jenis: 'Webtoon', episode: 250, status: 'Draft' },
+        { id: 9, judul: 'Omniscient Reader\'s Viewpoint', creator: 'Sing-Shong', genre: 'Action, Apocalypse', jenis: 'Manhwa', episode: 160, status: 'On Hold' },
+        { id: 10, judul: 'Apotheosis', creator: 'Ranzai Studio', genre: 'Xianxia, Martial Arts', jenis: 'Manhua', episode: 900, status: 'Published' },
+        { id: 11, judul: 'Berserk', creator: 'Kentaro Miura', genre: 'Dark Fantasy, Seinen', jenis: 'Manga', episode: 372, status: 'Published' },
+        { id: 12, judul: 'Vagabond', creator: 'Takehiko Inoue', genre: 'Historical, Samurai', jenis: 'Manga', episode: 327, status: 'On Hold' },
+        { id: 13, judul: 'The Breaker: New Waves', creator: 'Jeon Geuk-jin', genre: 'Martial Arts, Action', jenis: 'Manhwa', episode: 201, status: 'Published' },
+        { id: 14, judul: 'Martial Peak', creator: 'Pikapi', genre: 'Xianxia, Harem', jenis: 'Manhua', episode: 3000, status: 'Published' },
+        { id: 15, judul: 'True Beauty', creator: 'Yaongyi', genre: 'Romance, Drama', jenis: 'Webtoon', episode: 223, status: 'Published' },
+        { id: 16, judul: 'Lookism', creator: 'Park Tae-joon', genre: 'Drama, Action', jenis: 'Webtoon', episode: 450, status: 'Published' },
+        { id: 17, judul: 'Wind Breaker', creator: 'Jo Yong-seok', genre: 'Sports, Drama', jenis: 'Webtoon', episode: 400, status: 'Published' },
+        { id: 18, judul: 'Nano Machine', creator: 'Han-joong-wueol-ya', genre: 'Murim, Action', jenis: 'Manhwa', episode: 155, status: 'Draft' },
+    ];
+
+    const allCreatorData = [
+        { id: 101, name: 'Chugong', rating: 4.9, profit: '$150,000', artCount: 3, status: 'Active' },
+        { id: 102, name: 'Hajime Isayama', rating: 4.8, profit: '$2,500,000', artCount: 1, status: 'Active' },
+        { id: 103, name: 'SIU', rating: 4.9, profit: '$80,000', artCount: 1, status: 'Active' },
+        { id: 104, name: 'Eiichiro Oda', rating: 5.0, profit: '$10,000,000', artCount: 1, status: 'Active' },
+        { id: 105, name: 'TurtleMe', rating: 4.7, profit: '$120,000', artCount: 2, status: 'Inactive' },
+        { id: 106, name: 'Gege Akutami', rating: 4.8, profit: '$1,800,000', artCount: 1, status: 'Active' },
+        { id: 107, name: 'Yaongyi', rating: 4.6, profit: '$95,000', artCount: 1, status: 'Active' },
+    ];
+
+    const allUserData = [
+        { username: 'user_123', email: 'user@example.com', subscription: 'Premium (30 Hari)', joined: '2023-09-15' },
+        { username: 'jane_doe', email: 'jane@example.com', subscription: 'Premium (1 Tahun)', joined: '2022-01-20' },
+        { username: 'manhwafan', email: 'fan@example.com', subscription: 'Free', joined: '2023-10-01' },
+        { username: 'readerX', email: 'reader@example.com', subscription: 'Premium (30 Hari)', joined: '2023-08-05' },
+    ];
+
+
+    // --- UI INTERACTIVITY ---
+    sidebarToggle.addEventListener('click', () => {
+        sidebar.classList.toggle('-translate-x-full');
+    });
+
+    const setupDropdown = (toggle, dropdown) => {
+        toggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            [notificationDropdown, profileDropdown].forEach(d => {
+                if (d !== dropdown) d.classList.add('hidden');
+            });
+            dropdown.classList.toggle('hidden');
+        });
+    };
+    
+    setupDropdown(notificationToggle, notificationDropdown);
+    setupDropdown(profileToggle, profileDropdown);
+
+    document.addEventListener('click', (e) => {
+        if (!notificationToggle.contains(e.target) && !notificationDropdown.contains(e.target)) {
+            notificationDropdown.classList.add('hidden');
+        }
+        if (!profileToggle.contains(e.target) && !profileDropdown.contains(e.target)) {
+            profileDropdown.classList.add('hidden');
+        }
+    });
+    
+    activeDropdownToggle.addEventListener('click', () => {
+        activeDropdown.classList.toggle('hidden');
+        activeArrow.classList.toggle('rotate-180');
+    });
+
+    // --- PAGE NAVIGATION ---
+    const pages = document.querySelectorAll('.page');
+    const sidebarItems = document.querySelectorAll('.sidebar-item');
+    const profileLinks = document.querySelectorAll('#profile-dropdown a[data-page]');
+
+    function showPage(pageId) {
+        pages.forEach(page => page.id === `page-${pageId}` ? page.classList.remove('hidden') : page.classList.add('hidden'));
+        sidebarItems.forEach(item => {
+            item.classList.toggle('active', item.dataset.page === pageId);
+        });
+        // Close sidebar on mobile after navigation
+        if (window.innerWidth < 768) {
+             sidebar.classList.add('-translate-x-full');
+        }
+    }
+
+    const navLinks = [...sidebarItems, ...profileLinks];
+    navLinks.forEach(link => {
+        if (link.dataset.page) {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                showPage(link.dataset.page);
+            });
+        }
+    });
+    
+    // --- RENDER FUNCTIONS ---
+
+    function getStatusBadge(status) {
+        switch (status) {
+            case 'Published':
+                return `<span class="bg-green-100 text-green-800 text-xs font-medium mr-2 px-2.5 py-0.5 rounded dark:bg-green-900 dark:text-green-300">Published</span>`;
+            case 'Draft':
+                return `<span class="bg-yellow-100 text-yellow-800 text-xs font-medium mr-2 px-2.5 py-0.5 rounded dark:bg-yellow-900 dark:text-yellow-300">Draft</span>`;
+            case 'On Hold':
+                return `<span class="bg-red-100 text-red-800 text-xs font-medium mr-2 px-2.5 py-0.5 rounded dark:bg-red-900 dark:text-red-300">On Hold</span>`;
+            case 'Active':
+                 return `<span class="bg-green-100 text-green-800 text-xs font-medium mr-2 px-2.5 py-0.5 rounded dark:bg-green-900 dark:text-green-300">Active</span>`;
+            case 'Inactive':
+                 return `<span class="bg-gray-100 text-gray-800 text-xs font-medium mr-2 px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-gray-300">Inactive</span>`;
+            default:
+                return `<span>${status}</span>`;
+        }
+    }
+    
+    // Art Page Logic (with pagination and filtering)
+    let currentPage = 1;
+    const rowsPerPage = 5;
+    const artTableBody = document.getElementById('total-art-table-body');
+    const paginationControls = document.getElementById('pagination-controls');
+    const artSearchInput = document.getElementById('art-search-input');
+    const artTypeFilter = document.getElementById('art-type-filter');
+    const pageInfo = document.getElementById('page-info');
+
+    function renderArtTable() {
+        artTableBody.innerHTML = '';
+        const searchTerm = artSearchInput.value.toLowerCase();
+        const typeFilter = artTypeFilter.value;
+
+        const filteredData = allArtData.filter(item => {
+            const matchesSearch = item.judul.toLowerCase().includes(searchTerm) || item.creator.toLowerCase().includes(searchTerm);
+            const matchesType = typeFilter ? item.jenis === typeFilter : true;
+            return matchesSearch && matchesType;
+        });
+
+        const totalPages = Math.ceil(filteredData.length / rowsPerPage);
+        if (currentPage > totalPages) currentPage = totalPages || 1;
+        
+        const start = (currentPage - 1) * rowsPerPage;
+        const end = start + rowsPerPage;
+        const paginatedData = filteredData.slice(start, end);
+
+        if (paginatedData.length === 0) {
+            artTableBody.innerHTML = `<tr><td colspan="7" class="text-center py-8 text-gray-500">No data found.</td></tr>`;
+        } else {
+            paginatedData.forEach(art => {
+                const row = `
+                    <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600" data-id="${art.id}">
+                        <td class="px-6 py-4 font-medium text-gray-900 dark:text-white whitespace-nowrap" data-field="judul">${art.judul}</td>
+                        <td class="px-6 py-4" data-field="creator">${art.creator}</td>
+                        <td class="px-6 py-4" data-field="genre">${art.genre}</td>
+                        <td class="px-6 py-4" data-field="jenis">${art.jenis}</td>
+                        <td class="px-6 py-4" data-field="episode">${art.episode}</td>
+                        <td class="px-6 py-4" data-field="status">${getStatusBadge(art.status)}</td>
+                        <td class="px-6 py-4 text-center space-x-2">
+                            <button class="text-blue-500 hover:underline edit-art-btn">Edit</button>
+                            <button class="text-red-500 hover:underline delete-item-btn">Hapus</button>
+                        </td>
+                    </tr>`;
+                artTableBody.insertAdjacentHTML('beforeend', row);
+            });
+        }
+        renderPagination(totalPages);
+        pageInfo.textContent = `Showing ${start + 1}-${Math.min(end, filteredData.length)} of ${filteredData.length} results`;
+    }
+
+    function renderPagination(totalPages) {
+        paginationControls.innerHTML = '';
+        for (let i = 1; i <= totalPages; i++) {
+            const btn = document.createElement('button');
+            btn.textContent = i;
+            btn.className = `pagination-btn px-3 py-1 border rounded-md text-sm ${i === currentPage ? 'active' : 'bg-white dark:bg-gray-700'}`;
+            btn.addEventListener('click', () => {
+                currentPage = i;
+                renderArtTable();
+            });
+            paginationControls.appendChild(btn);
+        }
+    }
+
+    artSearchInput.addEventListener('input', () => { currentPage = 1; renderArtTable(); });
+    artTypeFilter.addEventListener('change', () => { currentPage = 1; renderArtTable(); });
+
+    // Render other tables
+    function renderCreatorsTable() {
+        const tableBody = document.getElementById('creators-table-body');
+        tableBody.innerHTML = '';
+        allCreatorData.forEach(creator => {
+            const row = `
+                <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700" data-id="${creator.id}">
+                    <td class="px-6 py-4 font-medium text-gray-900 dark:text-white" data-field="name">${creator.name}</td>
+                    <td class="px-6 py-4" data-field="rating">${creator.rating}</td>
+                    <td class="px-6 py-4" data-field="profit">${creator.profit}</td>
+                    <td class="px-6 py-4" data-field="artCount">${creator.artCount}</td>
+                    <td class="px-6 py-4" data-field="status">${getStatusBadge(creator.status)}</td>
+                    <td class="px-6 py-4 text-center space-x-2">
+                        <button class="text-blue-500 hover:underline edit-creator-btn">Edit</button>
+                        <button class="text-red-500 hover:underline delete-item-btn">Hapus</button>
+                    </td>
+                </tr>`;
+            tableBody.insertAdjacentHTML('beforeend', row);
+        });
+    }
+
+    function renderUsersTable() {
+        const tableBody = document.getElementById('users-table-body');
+        tableBody.innerHTML = '';
+        allUserData.forEach(user => {
+            const row = `
+                <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
+                    <td class="px-6 py-4">${user.username}</td>
+                    <td class="px-6 py-4">${user.email}</td>
+                    <td class="px-6 py-4">${user.subscription}</td>
+                    <td class="px-6 py-4">${user.joined}</td>
+                </tr>`;
+            tableBody.insertAdjacentHTML('beforeend', row);
+        });
+    }
+
+
+    // --- CHARTS ---
+    const createChart = (ctx, type, label, data, colors, labels) => {
+        new Chart(ctx, {
+            type: type,
+            data: {
+                labels: labels,
+                datasets: [{ 
+                    label: label, 
+                    data: data, 
+                    borderColor: colors, 
+                    backgroundColor: colors, 
+                    borderWidth: 2, 
+                    fill: type === 'line',
+                    tension: 0.4 
+                }]
+            },
+            options: { 
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: type === 'pie' ? 'right' : 'top',
+                    }
+                },
+                scales: type === 'line' ? { y: { beginAtZero: true } } : {}
+            }
+        });
+    };
+
+    if(document.getElementById('revenueChart')) {
+        const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+        createChart(revenueCtx, 'line', 'Revenue', [12000, 19000, 30000, 50000, 23000, 32000], 'rgba(16, 185, 129, 1)', ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']);
+    }
+     if(document.getElementById('demographicsChart')) {
+        const demographicsCtx = document.getElementById('demographicsChart').getContext('2d');
+        createChart(demographicsCtx, 'pie', 'Demographics', [55, 25, 15, 5], ['#10B981', '#3B82F6', '#F59E0B', '#EF4444'], ['Indonesia', 'USA', 'Malaysia', 'Others']);
+    }
+    if(document.getElementById('playStoreChart')) {
+        const playStoreCtx = document.getElementById('playStoreChart').getContext('2d');
+        createChart(playStoreCtx, 'line', 'Downloads', [1200, 1900, 3000, 5000, 2300, 3200], 'rgba(16, 185, 129, 1)', ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']);
+    }
+    if(document.getElementById('appStoreChart')) {
+        const appStoreCtx = document.getElementById('appStoreChart').getContext('2d');
+        createChart(appStoreCtx, 'line', 'Ratings', [4.2, 4.5, 4.3, 4.6, 4.7, 4.5], 'rgba(59, 130, 246, 1)', ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']);
+    }
+
+    // --- LOGIN/LOGOUT LOGIC ---
+    appContainer.style.display = 'none';
+    loginScreen.style.display = 'flex';
+
+    loginBtn.addEventListener('click', () => {
+        appContainer.style.display = 'flex';
+        loginScreen.style.display = 'none';
+    });
+    
+    logoutBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        appContainer.style.display = 'none';
+        loginScreen.style.display = 'flex';
+        profileDropdown.classList.add('hidden');
+    });
+
+    // --- MODAL MANAGEMENT ---
+    const allModals = document.querySelectorAll('.fixed.inset-0');
+    allModals.forEach(modal => {
+        const closeButtons = modal.querySelectorAll('[data-close-modal]');
+        closeButtons.forEach(button => {
+            button.addEventListener('click', () => modal.classList.add('hidden'));
+        });
+    });
+
+    // --- GEMINI API MOCK FEATURE ---
+    pesanList.addEventListener('click', async (e) => {
+        if(e.target.classList.contains('generate-reply-btn')) {
+            geminiModal.classList.remove('hidden');
+            modalLoader.classList.remove('hidden');
+            modalReplyText.textContent = '';
+            
+            // Simulate API call
+            setTimeout(() => {
+                modalLoader.classList.add('hidden');
+                modalReplyText.textContent = "Terima kasih atas pesan Anda! Kami akan segera merespons. Tim Miwawa menghargai dukungan Anda.";
+            }, 1500);
+        }
+    });
+
+    copyReplyBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(modalReplyText.textContent).then(() => {
+            copyReplyBtn.textContent = 'Copied!';
+            setTimeout(() => { copyReplyBtn.textContent = 'Copy'; }, 2000);
+        });
+    });
+
+    // --- CRUD FUNCTIONALITY ---
+    
+    // Art CRUD
+    document.getElementById('add-art-btn').addEventListener('click', () => {
+        artForm.reset();
+        document.getElementById('art-id').value = '';
+        document.getElementById('art-modal-title').textContent = 'Add Art';
+        artModal.classList.remove('hidden');
+    });
+
+    artForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('art-id').value;
+        const artData = {
+            id: id ? parseInt(id) : Date.now(),
+            judul: document.getElementById('art-judul').value,
+            creator: document.getElementById('art-creator').value,
+            genre: document.getElementById('art-genre').value,
+            jenis: document.getElementById('art-jenis').value,
+            episode: document.getElementById('art-episode').value,
+            status: 'Draft' // New entries are drafts
+        };
+
+        if (id) { // Edit mode
+            const index = allArtData.findIndex(item => item.id == id);
+            if (index !== -1) {
+                // Keep original status when editing
+                artData.status = allArtData[index].status;
+                allArtData[index] = artData;
+            }
+        } else { // Add mode
+            allArtData.unshift(artData); // Add to the top of the array
+        }
+        renderArtTable();
+        artModal.classList.add('hidden');
+    });
+
+    // Creator CRUD (simplified, add data persistence if needed)
+    document.getElementById('add-creator-btn').addEventListener('click', () => {
+        creatorForm.reset();
+        document.getElementById('creator-id').value = '';
+        document.getElementById('creator-modal-title').textContent = 'Add Creator';
+        creatorModal.classList.remove('hidden');
+    });
+    
+    creatorForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        creatorModal.classList.add('hidden');
+        // Add creator logic here...
+    });
+
+
+    // Event Delegation for Edit and Delete
+    mainContent.addEventListener('click', (e) => {
+        const target = e.target;
+        
+        // Edit Art
+        if (target.classList.contains('edit-art-btn')) {
+            const row = target.closest('tr');
+            const artId = row.dataset.id;
+            const artData = allArtData.find(item => item.id == artId);
+            if (artData) {
+                document.getElementById('art-id').value = artData.id;
+                document.getElementById('art-judul').value = artData.judul;
+                document.getElementById('art-creator').value = artData.creator;
+                document.getElementById('art-genre').value = artData.genre;
+                document.getElementById('art-jenis').value = artData.jenis;
+                document.getElementById('art-episode').value = artData.episode;
+                document.getElementById('art-modal-title').textContent = 'Edit Art';
+                artModal.classList.remove('hidden');
+            }
+        }
+
+        // Edit Creator (simplified)
+        if (target.classList.contains('edit-creator-btn')) {
+            creatorModal.classList.remove('hidden');
+            document.getElementById('creator-modal-title').textContent = 'Edit Creator';
+        }
+        
+        // Delete Item
+        if (target.classList.contains('delete-item-btn')) {
+            elementToDelete = target.closest('tr');
+            deleteConfirmModal.classList.remove('hidden');
+        }
+    });
+    
+  // KODE BARU UNTUK MEMPERBAIKI FITUR HAPUS
+document.getElementById('confirm-delete-btn').addEventListener('click', () => {
+    if (elementToDelete) {
+        const idToDelete = elementToDelete.dataset.id;
+        // Kita cek di tabel mana elemen ini berada
+        const parentTableBodyId = elementToDelete.parentElement.id;
+
+        if (parentTableBodyId === 'creators-table-body') {
+            // Logika untuk menghapus CREATOR
+            const index = allCreatorData.findIndex(creator => creator.id == idToDelete);
+            if (index !== -1) {
+                allCreatorData.splice(index, 1);
+                renderCreatorsTable(); // Render ulang tabel creator
+            }
+        } else if (parentTableBodyId === 'total-art-table-body') {
+            // Logika untuk menghapus ART (yang sudah benar sebelumnya)
+            const index = allArtData.findIndex(item => item.id == idToDelete);
+            if (index !== -1) {
+                allArtData.splice(index, 1);
+                renderArtTable(); // Render ulang tabel art
+            }
+        }
+        
+        elementToDelete = null;
+    }
+    deleteConfirmModal.classList.add('hidden');
+});
+
+    document.getElementById('cancel-delete-btn').addEventListener('click', () => {
+        elementToDelete = null;
+        deleteConfirmModal.classList.add('hidden');
+    });
+
+    // --- INITIAL RENDER ---
+    showPage('dashboard');
+    renderArtTable();
+    renderCreatorsTable();
+    renderUsersTable();
+});
+</script>
+</body>
+</html>
